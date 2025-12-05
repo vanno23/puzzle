@@ -1,0 +1,148 @@
+@keyframes flashBorder {
+  0% {
+    border-color: #39ff14;
+    box-shadow: 0 0 10px #39ff14, 0 4px 15px rgba(0, 0, 0, 0.4);
+  }
+  100% {
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.puzzle-container {
+  text-align: center;
+  margin-top: 20px;
+}
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.puzzle-container h2.title {
+  font-size: 3em;
+  font-weight: bold;
+  margin-bottom: 25px;
+
+  background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 4s linear infinite alternate;
+}
+
+.controls .btns {
+  display: flex;
+  gap: 10px;
+  width: 400px;
+  margin: 0 auto;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controls .btns button {
+  width: 150px;
+}
+.controls .btns button {
+  background-color: transparent;
+  font-weight: 700;
+}
+.controls .btns > *:nth-child(1) {
+  border: 1px solid #39ff14;
+  color: #39ff14;
+}
+.controls .btns > *:nth-child(2) {
+  border: 1px solid rgb(168, 104, 224);
+  color: rgb(168, 104, 224);
+}
+
+.controls .btns > *:nth-child(3) {
+  grid-column: 1 / span 2;
+  width: 150px;
+  justify-self: center;
+  border: 1px solid rgb(149, 4, 4);
+  color: rgb(149, 4, 4);
+  width: 100%;
+  background-color: transparent;
+  max-width: 145px;
+  font-weight: 700;
+}
+
+.puzzle-grid {
+  width: 300px;
+  height: 300px;
+  display: grid;
+  border: 2px solid #39ff14;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 15px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  margin: 0 auto;
+  gap: 2px;
+  box-shadow: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.puzzle-grid[style*="background-image"] {
+  gap: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.puzzle-grid.show-border-glow {
+  animation: flashBorder 1s forwards;
+}
+
+.piece {
+  width: 100px;
+  height: 100px;
+  background-size: 300% 300%;
+  cursor: grab;
+  border-radius: 0;
+  transition: opacity 0.3s ease-in-out, border 0.1s, box-shadow 0.1s,
+    transform 0.1s;
+}
+
+.piece:active {
+  border: 2px solid #39ff14 !important;
+  box-shadow: 0 0 10px #39ff14;
+  transform: scale(0.98);
+}
+
+.puzzle-grid[style*="background-image"] .piece {
+  border: none;
+  background-size: cover;
+  background-position: 0 0 !important;
+}
+
+.finished {
+  color: green;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.controls {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.controls button,
+.upload-button {
+  padding: 10px 15px;
+  font-size: 16px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+.upload-button {
+  display: inline-block;
+}
